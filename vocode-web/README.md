@@ -2,6 +2,16 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+Quickstart:
+
+1) Start backend at port 3000 (FastAPI in `client_backend`)
+2) Start this app:
+```bash
+npm install
+REACT_APP_BACKEND_HOST=localhost REACT_APP_BACKEND_PORT=3000 npm start
+```
+3) Press Start to talk. Or open “Text Mode” to type and generate a story.
+
 ## Available Scripts
 
 In the project directory, you can run:

@@ -38,7 +38,7 @@
 
 ## 📍 Overview
 
-The Knowledge-Extract project revolutionizes the way we interact with digital content by transforming real-time conversations into structured, readable markdown documents. Leveraging advanced APIs for transcription and speech synthesis, this tool is ideal for educators, journalists, and content creators who need to capture and document dynamic interactions effortlessly. Its seamless integration and user-friendly interface ensure a smooth, efficient workflow, enhancing productivity and content accessibility.
+Turn your talk into a story. Speak (or type) and this app makes a friendly Markdown story from your words. It works online with voices, and also in a simple offline “demo mode” that needs no API keys.
 
 ---
 
@@ -227,113 +227,42 @@ In essence, `requirements.txt` is pivotal for maintaining a stable development, 
 
 ### ☑️ Prerequisites
 
-Before getting started with knowledge-extract, ensure your runtime environment meets the following requirements:
-
-- **Programming Language:** JavaScript
-- **Package Manager:** Pip, Npm, Poetry
-- **Container Runtime:** Docker
+- Node 18+
+- Python 3.11+
+- (Optional) API keys if you want full voice + GPT features: `OPENAI_API_KEY`, `AZURE_SPEECH_KEY`, `DEEPGRAM_API_KEY`
 
 
-### ⚙️ Installation
+### ⚙️ Quickstart (no keys needed)
 
-Install knowledge-extract using one of the following methods:
+Two terminals:
 
-**Build from source:**
-
-1. Clone the knowledge-extract repository:
-```sh
-❯ git clone https://github.com/sandeepsalwan1/knowledge-extract
+1) Backend (FastAPI)
+```bash
+cd client_backend
+pip install -r <(python - <<'PY'\nprint("fastapi==0.114.2\nuvicorn==0.30.6\npydantic==2.9.2\npython-dotenv==1.0.1\nopenai==1.46.0\nvocode==0.1.113")\nPY)
+uvicorn main:app --host 0.0.0.0 --port 3000
 ```
 
-2. Navigate to the project directory:
-```sh
-❯ cd knowledge-extract
+2) Frontend (React)
+```bash
+cd vocode-web
+npm install
+REACT_APP_BACKEND_HOST=localhost REACT_APP_BACKEND_PORT=3000 npm start
 ```
 
-3. Install the project dependencies:
-
-
-**Using `pip`** &nbsp; [<img align="center" src="" />]()
-
-```sh
-❯ echo 'INSERT-INSTALL-COMMAND-HERE'
-```
-
-
-**Using `npm`** &nbsp; [<img align="center" src="https://img.shields.io/badge/npm-CB3837.svg?style={badge_style}&logo=npm&logoColor=white" />](https://www.npmjs.com/)
-
-```sh
-❯ npm install
-```
-
-
-**Using `poetry`** &nbsp; [<img align="center" src="" />]()
-
-```sh
-❯ echo 'INSERT-INSTALL-COMMAND-HERE'
-```
-
-
-**Using `docker`** &nbsp; [<img align="center" src="https://img.shields.io/badge/Docker-2CA5E0.svg?style={badge_style}&logo=docker&logoColor=white" />](https://www.docker.com/)
-
-```sh
-❯ docker build -t sandeepsalwan1/knowledge-extract .
-```
+Then open http://localhost:3000 for backend health, and http://localhost:3001 (or your CRA port) for the web UI. Press Start to talk or open “Text Mode” to type, then see your Markdown story.
 
 
 
 
-### 🤖 Usage
-Run knowledge-extract using the following command:
-**Using `pip`** &nbsp; [<img align="center" src="" />]()
+### 🤖 Full features (with keys)
 
-```sh
-❯ echo 'INSERT-RUN-COMMAND-HERE'
-```
-
-
-**Using `npm`** &nbsp; [<img align="center" src="https://img.shields.io/badge/npm-CB3837.svg?style={badge_style}&logo=npm&logoColor=white" />](https://www.npmjs.com/)
-
-```sh
-❯ npm start
-```
-
-
-**Using `poetry`** &nbsp; [<img align="center" src="" />]()
-
-```sh
-❯ echo 'INSERT-RUN-COMMAND-HERE'
-```
-
-
-**Using `docker`** &nbsp; [<img align="center" src="https://img.shields.io/badge/Docker-2CA5E0.svg?style={badge_style}&logo=docker&logoColor=white" />](https://www.docker.com/)
-
-```sh
-❯ docker run -it {image_name}
-```
+Create `client_backend/.env` with keys. Then run the backend as above; it will use GPT and voices.
 
 
 ### 🧪 Testing
-Run the test suite using the following command:
-**Using `pip`** &nbsp; [<img align="center" src="" />]()
 
-```sh
-❯ echo 'INSERT-TEST-COMMAND-HERE'
-```
-
-
-**Using `npm`** &nbsp; [<img align="center" src="https://img.shields.io/badge/npm-CB3837.svg?style={badge_style}&logo=npm&logoColor=white" />](https://www.npmjs.com/)
-
-```sh
-❯ npm test
-```
-
-
-**Using `poetry`** &nbsp; [<img align="center" src="" />]()
-
-```sh
-❯ echo 'INSERT-TEST-COMMAND-HERE'
-```
+Basic unit test for the summarizer lives in `client_backend/test_ai.py`.
 
 
 ---

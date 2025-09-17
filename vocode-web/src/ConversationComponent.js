@@ -11,8 +11,13 @@ function jsonizeTranscript(transcripts) {
 
 const ConversationComponent = () => {
   const [processedResult, setProcessedResult] = useState('');
+  const backendHost = process.env.REACT_APP_BACKEND_HOST || 'localhost';
+  const backendPort = process.env.REACT_APP_BACKEND_PORT || '3000';
+  const wsUrl = `ws://${backendHost}:${backendPort}/conversation`;
+  const httpUrl = `http://${backendHost}:${backendPort}`;
+
   const { status, start, stop, error, transcripts } = useConversation({
-    backendUrl: "ws://localhost:3000/conversation",
+    backendUrl: wsUrl,
     audioDeviceConfig: {},
     subscribeTranscript: true,
   });
@@ -21,7 +26,7 @@ const ConversationComponent = () => {
     console.log("Processing transcript:", t);
     const messages = jsonizeTranscript(t);
     try {
-      const response = await fetch('http://localhost:3000/process_transcript', {
+      const response = await fetch(`${httpUrl}/process_transcript`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -65,7 +70,8 @@ const ConversationComponent = () => {
       backgroundColor: '#2D3748',
       color: 'white'
     }}>
-      <h1 style={{ textAlign: 'center', padding: '20px 0' }}>Get Asked by SocraticAI!</h1>
+      <h1 style={{ textAlign: 'center', padding: '20px 0' }}>Talk & Turn It Into a Story</h1>
+      <p style={{ textAlign: 'center', margin: 0 }}>Press Start, speak, then read your auto-made story on the left.</p>
       <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
         {processedResult && (
           <div style={{ 
@@ -104,6 +110,10 @@ const ConversationComponent = () => {
           >
             {status === "connected" ? "Stop" : "Start"}
           </button>
+          <details style={{ marginBottom: '10px' }}>
+            <summary>Text Mode (no microphone)</summary>
+            <TextMode onSubmit={setProcessedResult} httpUrl={httpUrl} />
+          </details>
           <ul style={{ 
             listStyle: 'none', 
             padding: 0, 
@@ -122,5 +132,52 @@ const ConversationComponent = () => {
     </div>
   );
 };
+
+function TextMode({ onSubmit, httpUrl }) {
+  const [text, setText] = useState('Tell me about space rockets!');
+  const [loading, setLoading] = useState(false);
+
+  const submit = async () => {
+    setLoading(true);
+    try {
+      const payload = { conversation: [
+        { role: 'user', content: text }
+      ] };
+      const res = await fetch(`${httpUrl}/process_transcript`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      onSubmit(json.article || 'No result');
+    } catch (e) {
+      onSubmit('Error in text mode');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div style={{ background: '#1A202C', padding: '10px', borderRadius: '8px' }}>
+      <label htmlFor="textMode" style={{ display: 'block', marginBottom: '6px' }}>
+        Type something to turn into a short story:
+      </label>
+      <textarea
+        id="textMode"
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+        rows={3}
+        style={{ width: '100%', padding: '8px', borderRadius: '6px' }}
+      />
+      <button
+        onClick={submit}
+        disabled={loading}
+        style={{ marginTop: '8px', padding: '8px 12px', background: '#48BB78', color: 'white', border: 'none', borderRadius: '6px', cursor: 'pointer' }}
+      >
+        {loading ? 'Making story...' : 'Make Story'}
+      </button>
+    </div>
+  );
+}
 
 export default ConversationComponent;

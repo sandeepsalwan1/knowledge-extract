@@ -25,10 +25,15 @@ docker run --env-file=.env -p 3000:3000 -t vocode-client-backend
 
 Now you have a client backend hosted at localhost:3000 to pass into the Vocode React SDK. You'll likely need to tunnel port 3000 to ngrok / host your server in order to use it in the React SDK.
 
+This backend also exposes:
+
+- `GET /health` – quick health check
+- `POST /process_transcript` – converts a list of `{ role, content }` messages into a Markdown story. If `OPENAI_API_KEY` is missing, it uses a built-in offline demo summarizer.
+
 ## Non-docker setup
 
 `main.py` just sets up a FastAPI server, so you can just run it with uvicorn:
 
 ```
-uvicorn main:app
+uvicorn main:app --host 0.0.0.0 --port 3000
 ```

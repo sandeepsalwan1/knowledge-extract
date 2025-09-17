@@ -14,5 +14,8 @@ RUN pip install --no-cache-dir --upgrade poetry
 RUN poetry config virtualenvs.create false
 RUN poetry install --no-dev --no-interaction --no-ansi
 COPY main.py /code/main.py
+COPY conversation_custom.py /code/conversation_custom.py
+COPY prompts.py /code/prompts.py
+COPY cli.py /code/cli.py
 
 CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "3000"]

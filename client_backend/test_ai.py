@@ -18,5 +18,6 @@ def test_summarize_conversation():
     mock_conversation = Conversation(conversation=mock_messages)
     
     output = summarize_conversation(mock_conversation)
-    print(output.choices[0].message.content)
+    assert isinstance(output, str)
+    assert len(output) > 0
 
